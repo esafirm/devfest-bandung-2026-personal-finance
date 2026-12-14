@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F3D33" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Duet — Shared Finance for Couples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-stage">
+    <!-- Subtle ambient context on desktop screens only -->
+    <aside class="studio-caption" aria-hidden="true">
+      <div class="brand-lockup">
+        <span class="brand-mark">
+          <span class="mark-circle mark-a"></span>
+          <span class="mark-circle mark-b"></span>
+        </span>
+        <span class="brand-word">Duet</span>
+      </div>
+      <p class="studio-note">Mobile preview for Esa &amp; Sasksia</p>
+    </aside>
+
+    <!-- Mobile App Device Frame (full-bleed on mobile screens) -->
+    <main class="phone-shell" id="phoneShell">
+      <!-- Native Status Bar + Interactive Dynamic Island -->
+      <header class="status-bar" aria-hidden="true">
+        <span class="status-time" id="statusTime">9:41</span>
+        <div class="dynamic-island" id="dynamicIsland" role="status" aria-live="polite">
+          <span class="island-dot"></span>
+          <span class="island-text" id="islandText"></span>
+        </div>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+            <rect x="0.5" y="7" width="2.5" height="3.5" rx="0.8" fill="currentColor" />
+            <rect x="4.5" y="5" width="2.5" height="5.5" rx="0.8" fill="currentColor" />
+            <rect x="8.5" y="2.5" width="2.5" height="8" rx="0.8" fill="currentColor" />
+            <rect x="12.5" y="0.5" width="2.5" height="10" rx="0.8" fill="currentColor" />
+          </svg>
+          <svg width="22" height="11" viewBox="0 0 22 11" fill="none">
+            <rect x="0.75" y="0.75" width="18" height="9.5" rx="2.75" stroke="currentColor" stroke-width="1.3" />
+            <rect x="2.75" y="2.75" width="13.5" height="5.5" rx="1.2" fill="currentColor" />
+            <path d="M20.2 3.8V7.2C20.9 6.9 21.3 6.2 21.3 5.5C21.3 4.8 20.9 4.1 20.2 3.8Z" fill="currentColor" />
+          </svg>
+        </div>
+      </header>
+
+      <!-- Scrollable App Viewport -->
+      <div class="app-viewport" id="appViewport">
+
+        <!-- ==================== HOME TAB ==================== -->
+        <section class="tab-screen is-active" id="screen-home" data-tab="home" aria-label="Home">
+          <!-- Couple Header -->
+          <div class="home-header">
+            <div class="couple-identity">
+              <div class="avatar-pair" aria-label="Esa and Sasksia">
+                <span class="avatar avatar-maya" title="Esa">E</span>
+                <span class="avatar avatar-leo" title="Sasksia">S</span>
+              </div>
+              <div class="greeting-stack">
+                <span class="greeting-sub">Good morning</span>
+                <h1 class="greeting-names">Esa &amp; Sasksia</h1>
+              </div>
+            </div>
+            <button class="icon-pill-btn" id="notifyBtn" type="button" aria-label="Activity alerts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="unread-dot" id="unreadDot"></span>
+            </button>
+          </div>
+
+          <!-- HERO: Shared Vault Balance Card -->
+          <section class="vault-card" id="vaultCard" aria-label="Couple balance">
+            <div class="vault-ambient" aria-hidden="true">
+              <div class="vault-orb orb-1"></div>
+              <div class="vault-orb orb-2"></div>
+              <svg class="vault-topo" viewBox="0 0 340 200" fill="none" preserveAspectRatio="none">
+                <path d="M-20 155C45 120 115 170 190 132C258 98 300 62 365 82" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+                <path d="M-15 182C60 144 135 190 212 150C276 116 318 85 365 108" stroke="rgba(78,225,160,0.12)" stroke-width="1.2" />
+              </svg>
+            </div>
+
+            <div class="vault-top-row">
+              <!-- Animated Segmented Scope Switcher -->
+              <div class="scope-switcher" role="tablist" aria-label="Balance view">
+                <span class="scope-thumb" id="scopeThumb" aria-hidden="true"></span>
+                <button class="scope-btn is-selected" role="tab" aria-selected="true" data-scope="shared" type="button">Shared</button>
+                <button class="scope-btn" role="tab" aria-selected="false" data-scope="maya" type="button">Esa</button>
+                <button class="scope-btn" role="tab" aria-selected="false" data-scope="leo" type="button">Sasksia</button>
+              </div>
+
+              <button class="privacy-toggle" id="privacyBtn" type="button" aria-label="Hide balance" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="vault-balance-block">
+              <p class="vault-label" id="vaultLabel">Joint household balance</p>
+              <div class="vault-amount-row">
+                <span class="vault-amount" id="vaultAmount">$14,820.50</span>
+              </div>
+              <div class="vault-delta-row">
+                <span class="delta-pill" id="vaultDelta">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 8.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="vaultDeltaText">+$1,240 this month</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Dual Partner Contribution Meter -->
+            <div class="partner-split-meter" id="partnerSplitMeter">
+              <div class="split-bar-track" aria-hidden="true">
+                <div class="split-bar-maya" id="splitBarMaya" style="width: 54%"></div>
+                <div class="split-bar-leo" id="splitBarLeo" style="width: 46%"></div>
+              </div>
+              <div class="split-legend">
+                <span class="legend-item">
+                  <span class="legend-dot dot-maya"></span>
+                  <span id="mayaShareText">Esa 54%</span>
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot dot-leo"></span>
+                  <span id="leoShareText">Sasksia 46%</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- QUICK ACTIONS ROW -->
+          <section class="actions-strip" aria-label="Quick actions">
+            <button class="action-tile" type="button" data-open-action="transfer">
+              <span class="action-icon-wrap tone-transfer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </span>
+              <span class="action-label">Transfer</span>
+            </button>
+
+            <button class="action-tile" type="button" data-open-action="payment">
+              <span class="action-icon-wrap tone-payment">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                  <line x1="2.5" y1="10" x2="21.5" y2="10" />
+                  <line x1="6.5" y1="14.5" x2="10.5" y2="14.5" />
+                </svg>
+              </span>
+              <span class="action-label">Payment</span>
+            </button>
+
+            <button class="action-tile" type="button" data-open-action="income">
+              <span class="action-icon-wrap tone-income">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 7L7 17" />
+                  <path d="M17 17H7V7" />
+                </svg>
+              </span>
+              <span class="action-label">Income</span>
+            </button>
+
+            <button class="action-tile" type="button" data-open-action="others">
+              <span class="action-icon-wrap tone-others">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" />
+                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
+                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
+                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+                </svg>
+              </span>
+              <span class="action-label">Others</span>
+            </button>
+          </section>
+
+          <!-- CURRENT SHARED GOAL -->
+          <section class="home-section" aria-label="Current shared goal">
+            <div class="section-header">
+              <h2 class="section-title">Current goal</h2>
+              <button class="section-link" type="button" data-jump-tab="goals">All goals</button>
+            </div>
+
+            <article class="goal-card" id="goalCard">
+              <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+              <div class="goal-main">
+                <!-- Dual-partner SVG progress ring -->
+                <div class="goal-ring-wrap" aria-label="Goal progress">
+                  <svg class="goal-ring-svg" viewBox="0 0 92 92">
+                    <circle class="ring-track" cx="46" cy="46" r="37" />
+                    <circle class="ring-arc-maya" id="goalArcMaya" cx="46" cy="46" r="37" />
+                    <circle class="ring-arc-leo" id="goalArcLeo" cx="46" cy="46" r="37" />
+                  </svg>
+                  <div class="goal-ring-center">
+                    <span class="goal-pct" id="goalPct">74%</span>
+                  </div>
+                </div>
+
+                <div class="goal-info">
+                  <div class="goal-title-row">
+                    <h3 class="goal-name">Liburan ke Yerusolo</h3>
+                    <span class="goal-badge" id="goalPace">On track</span>
+                  </div>
+                  <p class="goal-figures">
+                    <strong id="goalSaved">$5,920</strong>
+                    <span>of $8,000 target</span>
+                  </p>
+                  <div class="goal-contributors">
+                    <span class="mini-contrib">
+                      <span class="legend-dot dot-maya"></span>
+                      <span id="goalMayaAmt">$3,200</span>
+                    </span>
+                    <span class="mini-contrib">
+                      <span class="legend-dot dot-leo"></span>
+                      <span id="goalLeoAmt">$2,720</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="goal-footer">
+                <div class="goal-meta-note" id="goalRemaining">$2,080 left until October</div>
+                <div class="goal-cta-group">
+                  <button class="goal-boost-btn" id="quickBoostBtn" type="button">
+                    <span class="boost-plus">+</span>
+                    <span>Add $100</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- RECENT ACTIVITY (Unboxed, clean hairline list) -->
+          <section class="home-section" aria-label="Recent activity">
+            <div class="section-header">
+              <h2 class="section-title">Recent activity</h2>
+              <button class="section-link" type="button" data-jump-tab="activity">See all</button>
+            </div>
+
+            <ul class="tx-list" id="txList" aria-live="polite">
+              <!-- Populated dynamically by app.js -->
+            </ul>
+          </section>
+        </section>
+
+        <!-- ==================== SECONDARY MENU PREVIEWS ==================== -->
+        <section class="tab-screen" id="screen-activity" data-tab="activity" aria-label="Activity">
+          <div class="subpage-header">
+            <h1 class="subpage-title">Activity</h1>
+            <p class="subpage-sub">Shared ledger for Esa &amp; Sasksia</p>
+          </div>
+          <div class="filter-pills" id="activityFilterPills">
+            <button class="filter-chip is-active" type="button" data-filter="all">Everything</button>
+            <button class="filter-chip" type="button" data-filter="maya">Esa</button>
+            <button class="filter-chip" type="button" data-filter="leo">Sasksia</button>
+            <button class="filter-chip" type="button" data-filter="income">Income</button>
+          </div>
+          <ul class="tx-list" id="fullTxList"></ul>
+        </section>
+
+        <section class="tab-screen" id="screen-goals" data-tab="goals" aria-label="Goals">
+          <div class="subpage-header">
+            <h1 class="subpage-title">Shared goals</h1>
+            <p class="subpage-sub">Dreams you are funding together</p>
+          </div>
+          <div class="placeholder-card-stack">
+            <div class="preview-goal-row">
+              <div class="preview-goal-icon tone-income">✈</div>
+              <div class="preview-goal-body">
+                <strong>Liburan ke Yerusolo</strong>
+                <span id="goalsTabKyoto">$5,920 of $8,000 saved</span>
+              </div>
+              <span class="preview-pill active-pill">Active</span>
+            </div>
+            <div class="preview-goal-row">
+              <div class="preview-goal-icon tone-transfer">⌂</div>
+              <div class="preview-goal-body">
+                <strong>Home Down Payment</strong>
+                <span>$18,400 of $45,000 saved</span>
+              </div>
+              <span class="preview-pill">41%</span>
+            </div>
+            <div class="preview-goal-row">
+              <div class="preview-goal-icon tone-payment">☂</div>
+              <div class="preview-goal-body">
+                <strong>Rainy Day Cushion</strong>
+                <span>$10,000 of $10,000 saved</span>
+              </div>
+              <span class="preview-pill done-pill">Funded</span>
+            </div>
+          </div>
+          <button class="ghost-return-btn" type="button" data-jump-tab="home">Back to Home</button>
+        </section>
+
+        <section class="tab-screen" id="screen-insights" data-tab="insights" aria-label="Insights">
+          <div class="subpage-header">
+            <h1 class="subpage-title">Insights</h1>
+            <p class="subpage-sub">Monthly rhythm and split balance</p>
+          </div>
+          <div class="coming-card">
+            <div class="coming-visual" aria-hidden="true">
+              <span class="bar b1"></span>
+              <span class="bar b2"></span>
+              <span class="bar b3"></span>
+              <span class="bar b4"></span>
+            </div>
+            <h2 class="coming-heading">December check-in</h2>
+            <p class="coming-copy">You are spending 11% less on dining out than November, and your joint savings rate is 28%.</p>
+            <button class="ghost-return-btn" type="button" data-jump-tab="home">Return to Home</button>
+          </div>
+        </section>
+
+        <section class="tab-screen" id="screen-us" data-tab="us" aria-label="Couple settings">
+          <div class="subpage-header">
+            <h1 class="subpage-title">Esa &amp; Sasksia</h1>
+            <p class="subpage-sub">Shared rules and preferences</p>
+          </div>
+          <div class="couple-settings-list">
+            <div class="setting-row">
+              <div>
+                <strong>Default expense split</strong>
+                <span>50% Esa, 50% Sasksia</span>
+              </div>
+              <span class="setting-tag">Equal</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Monthly auto-save to Yerusolo</strong>
+                <span>$400 on the 1st of each month</span>
+              </div>
+              <span class="setting-tag">On</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Big purchase heads-up</strong>
+                <span>Notify partner over $200</span>
+              </div>
+              <span class="setting-tag">On</span>
+            </div>
+          </div>
+          <button class="ghost-return-btn" type="button" data-jump-tab="home">Return to Home</button>
+        </section>
+
+      </div>
+
+      <!-- BOTTOM NAVIGATION MENU -->
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+
+        <button class="nav-item is-active" type="button" data-tab-target="home" aria-current="page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab-target="activity">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+            <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+          <span>Activity</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab-target="goals">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          <span>Goals</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab-target="insights">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16" />
+            <path d="M7 16v-5" />
+            <path d="M12 16V7" />
+            <path d="M17 16v-8" />
+          </svg>
+          <span>Insights</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab-target="us">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8.5" r="3.2" />
+            <circle cx="16.5" cy="9.5" r="2.6" />
+            <path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5" />
+            <path d="M15 14.3c2.2.3 4 1.8 4.6 4.7" />
+          </svg>
+          <span>Us</span>
+        </button>
+      </nav>
+
+      <!-- Home Indicator Bar -->
+      <div class="home-bar" aria-hidden="true"><span></span></div>
+
+      <!-- Mobile Viewport Toast Fallback (shown when status bar is hidden on real phones) -->
+      <div class="mobile-toast" id="mobileToast" role="status" aria-live="polite">
+        <span class="island-dot"></span>
+        <span id="mobileToastText"></span>
+      </div>
+
+      <!-- ==================== INTERACTIVE BOTTOM SHEET BACKDROP ==================== -->
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+      <!-- ==================== TRANSACTION SHEET ==================== -->
+      <div class="bottom-sheet" id="txSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+        <div class="sheet-handle-zone" id="txSheetHandle">
+          <span class="sheet-handle"></span>
+        </div>
+
+        <div class="sheet-header">
+          <div>
+            <h2 class="sheet-title" id="sheetTitle">Transfer money</h2>
+            <p class="sheet-subtitle" id="sheetSubtitle">Send from your joint account</p>
+          </div>
+          <button class="sheet-close-btn" id="closeTxSheet" type="button" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <form class="sheet-body" id="txForm" novalidate>
+          <!-- Amount Stage -->
+          <div class="amount-stage">
+            <span class="currency-prefix">$</span>
+            <input
+              type="text"
+              inputmode="decimal"
+              id="txAmountInput"
+              class="amount-input"
+              placeholder="0.00"
+              autocomplete="off"
+              aria-label="Amount in dollars"
+            />
+          </div>
+
+          <div class="quick-amounts" id="quickAmounts">
+            <button type="button" class="chip-amount" data-amt="25">$25</button>
+            <button type="button" class="chip-amount" data-amt="50">$50</button>
+            <button type="button" class="chip-amount" data-amt="120">$120</button>
+            <button type="button" class="chip-amount" data-amt="250">$250</button>
+          </div>
+
+          <!-- Context-specific selector: Contacts (Transfer) OR Categories (Payment / Income) -->
+          <div class="field-group" id="recipientGroup">
+            <label class="field-label">Send to</label>
+            <div class="contact-strip" id="contactStrip">
+              <button type="button" class="contact-chip is-selected" data-contact="Sasksia">
+                <span class="contact-avatar avatar-leo">S</span>
+                <span>Sasksia</span>
+              </button>
+              <button type="button" class="contact-chip" data-contact="Esa">
+                <span class="contact-avatar avatar-maya">E</span>
+                <span>Esa</span>
+              </button>
+              <button type="button" class="contact-chip" data-contact="Elena (Rent)">
+                <span class="contact-avatar avatar-neutral">E</span>
+                <span>Elena</span>
+              </button>
+              <button type="button" class="contact-chip" data-contact="Mom">
+                <span class="contact-avatar avatar-warm">M</span>
+                <span>Mom</span>
+              </button>
+              <button type="button" class="contact-chip" data-contact="Sam">
+                <span class="contact-avatar avatar-mint">S</span>
+                <span>Sam</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group is-hidden" id="categoryGroup">
+            <label class="field-label" id="categoryLabel">Category</label>
+            <div class="category-grid" id="categoryGrid"></div>
+          </div>
+
+          <!-- Partner Attribution -->
+          <div class="field-group">
+            <label class="field-label" id="whoLabel">Recorded by</label>
+            <div class="partner-picker" id="partnerPicker">
+              <button type="button" class="partner-opt is-selected" data-partner="maya">
+                <span class="legend-dot dot-maya"></span>
+                <span>Esa</span>
+              </button>
+              <button type="button" class="partner-opt" data-partner="leo">
+                <span class="legend-dot dot-leo"></span>
+                <span>Sasksia</span>
+              </button>
+              <button type="button" class="partner-opt" data-partner="shared">
+                <span class="legend-dot dot-joint"></span>
+                <span>Joint 50/50</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Note -->
+          <div class="field-group">
+            <label class="field-label" for="txNoteInput">Note</label>
+            <input
+              type="text"
+              id="txNoteInput"
+              class="text-input"
+              placeholder="Dinner, groceries, utilities..."
+              maxlength="42"
+              autocomplete="off"
+            />
+          </div>
+
+          <p class="form-error" id="txError" role="alert"></p>
+
+          <button class="primary-submit-btn" id="txSubmitBtn" type="submit">
+            <span class="btn-label" id="txSubmitLabel">Send transfer</span>
+            <span class="btn-check" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+          </button>
+        </form>
+      </div>
+
+      <!-- ==================== "OTHERS" ACTION DRAWER ==================== -->
+      <div class="bottom-sheet" id="othersSheet" role="dialog" aria-modal="true" aria-labelledby="othersTitle" aria-hidden="true">
+        <div class="sheet-handle-zone" id="othersSheetHandle">
+          <span class="sheet-handle"></span>
+        </div>
+
+        <div class="sheet-header">
+          <div>
+            <h2 class="sheet-title" id="othersTitle">More actions</h2>
+            <p class="sheet-subtitle">Everything you manage together</p>
+          </div>
+          <button class="sheet-close-btn" id="closeOthersSheet" type="button" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="others-grid">
+          <button type="button" class="other-action-card" data-other-type="goal_topup">
+            <span class="other-icon tone-income">✦</span>
+            <strong>Top up goal</strong>
+            <span>Add to Liburan ke Yerusolo</span>
+          </button>
+          <button type="button" class="other-action-card" data-other-type="split_bill">
+            <span class="other-icon tone-transfer">⇄</span>
+            <strong>Split a bill</strong>
+            <span>Log shared expense</span>
+          </button>
+          <button type="button" class="other-action-card" data-other-type="recurring">
+            <span class="other-icon tone-payment">↻</span>
+            <strong>Recurring bill</strong>
+            <span>Rent or subscriptions</span>
+          </button>
+          <button type="button" class="other-action-card" data-other-type="cash">
+            <span class="other-icon tone-others">◈</span>
+            <strong>Cash expense</strong>
+            <span>Track pocket money</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== TRANSACTION DETAIL SHEET ==================== -->
+      <div class="bottom-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+        <div class="sheet-handle-zone" id="detailSheetHandle">
+          <span class="sheet-handle"></span>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+      </div>
+
+      <!-- ==================== ALERTS SHEET ==================== -->
+      <div class="bottom-sheet" id="alertsSheet" role="dialog" aria-modal="true" aria-labelledby="alertsTitle" aria-hidden="true">
+        <div class="sheet-handle-zone" id="alertsSheetHandle">
+          <span class="sheet-handle"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h2 class="sheet-title" id="alertsTitle">Couple updates</h2>
+            <p class="sheet-subtitle">Recent activity between you two</p>
+          </div>
+          <button class="sheet-close-btn" id="closeAlertsSheet" type="button" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="alerts-list">
+          <div class="alert-item">
+            <span class="avatar avatar-leo">S</span>
+            <div class="alert-copy">
+              <strong>Sasksia added $200 to Liburan ke Yerusolo</strong>
+              <span>Yesterday at 6:14 PM</span>
+            </div>
+          </div>
+          <div class="alert-item">
+            <span class="avatar avatar-maya">E</span>
+            <div class="alert-copy">
+              <strong>Esa split Whole Foods Market ($84.20)</strong>
+              <span>Today at 9:12 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
